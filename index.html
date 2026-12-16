@@ -88,7 +88,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -97,6 +97,14 @@
       color: var(--ink-900);
       background: var(--bg-ground);
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    .hero-grid > *,
+    .seo-layout > *,
+    .seo-article > *,
+    .logistics-grid > * {
+      min-width: 0;
     }
 
     img { display: block; max-width: 100%; height: auto; }
@@ -894,7 +902,10 @@
 
     /* Comparison Table */
     .table-wrap {
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--bg-surface);
