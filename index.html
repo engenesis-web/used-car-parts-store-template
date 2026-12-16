@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Used Car Parts Store Template — Originalni rabljeni avtodeli po OEM številki</title>
+  <meta name="description" content="Poiščite preverjene rabljene originalne avtodele po OEM številki iz več kot 4.600 evropskih avtoodpadov. 14-dnevna garancija vračila in hitra dostava po Sloveniji." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Kje na avtomobilskem delu najdem originalno OEM številko?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "OEM številka je običajno vtisnjena v kovino ali plastiko samega dela oziroma natisnjena na beli nalepki s črtno kodo. Najdete jo lahko tudi prek številke šasije (VIN) pri pooblaščenem servisu ali v servisni dokumentaciji vozila."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kako deluje 14-dnevna garancija vračila?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Če del ne ustreza vašemu vozilu ali pri vgradnji ugotovite napako, lahko v 14 koledarskih dneh od prejema oddate zahtevek za vračilo. Kurirska služba prevzame paket in po preverjanju prejmete celotno kupnino nazaj."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Koliko časa traja dostava rabljenih avtodelov v Slovenijo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Večina naročil iz evropskih avtoodpadov prispe na naslov v Sloveniji v 2 do 5 delovnih dneh prek sledljivih kurirskih služb DPD, GLS ali DHL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Zakaj je rabljen originalni OEM del pogosto boljša izbira od novega neoriginalnega dela?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rabljen originalni OEM del zagotavlja tovarniške tolerance, kakovost materialov, natančne konektorje in polno združljivost z elektroniko vozila, hkrati pa stane 50 % do 75 % manj kot nov originalni del pri pooblaščenem prodajalcu."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      /* Surface & Ground Tokens */
+      --bg-ground: #f5f6f7;
+      --bg-surface: #ffffff;
+      --bg-alt: #eceef1;
+      --surface-dark: #161b22;
+      --surface-darker: #0e1217;
+
+      /* Ink Hierarchy */
+      --ink-900: #11161b;
+      --ink-700: #2b343d;
+      --ink-600: #4a5560;
+      --ink-400: #6b7785;
+      --ink-inverse: #f4f6f8;
+      --ink-inverse-muted: #9aa6b2;
+
+      /* Structural Borders (1px Hairline Discipline) */
+      --border: #dcdfe4;
+      --border-strong: #c2c8d0;
+      --border-dark: #2a333f;
+
+      /* Single Signature Accent + Strict Semantic Status */
+      --accent: #00a651;
+      --accent-hover: #008a43;
+      --accent-tint: #e6f6ed;
+      --status-verified: #0b7a48;
+      --status-savings: #d11919;
+      --status-savings-bg: #fdecec;
+      --focus-ring: #0047ff;
+
+      /* Typography & Motion */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-std: cubic-bezier(0.2, 0.7, 0.3, 1);
+      --container-max: 1400px;
+      --gutter: clamp(16px, 3.8vw, 48px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-900);
+      background: var(--bg-ground);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* =========================================================
+       1. TOP INSTITUTIONAL UTILITY BAR & STICKY MARKETPLACE NAV
+       ========================================================= */
+    .utility-bar {
+      background: var(--surface-darker);
+      color: var(--ink-inverse-muted);
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .utility-inner {
+      min-height: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 6px;
+    }
+    .utility-trust {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+    .utility-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-inverse);
+      font-weight: 500;
+    }
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+    .utility-links a:hover { color: #ffffff; text-decoration: underline; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-main {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      padding-block: 10px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      color: var(--ink-900);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-region {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-600);
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    /* Pill OEM Search Bar (Big Bang contrast against 4px sharp enterprise controls) */
+    .header-search {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-ground);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 4px 4px 16px;
+      transition: border-color 0.2s var(--ease-std), background-color 0.2s var(--ease-std);
+    }
+    .header-search:focus-within {
+      background: var(--bg-surface);
+      border-color: var(--accent);
+    }
+    .header-search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      font-size: 14px;
+      padding: 6px 8px 6px 0;
+      outline: none;
+    }
+    .header-search input::placeholder { color: var(--ink-400); }
+    .search-submit {
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-std);
+      white-space: nowrap;
+    }
+    .search-submit:hover { background: var(--accent-hover); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+    .btn-vehicle-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease-std), background-color 0.18s var(--ease-std);
+      white-space: nowrap;
+    }
+    .btn-vehicle-trigger:hover {
+      border-color: var(--ink-900);
+      background: var(--bg-ground);
+    }
+    .btn-vehicle-trigger.has-car {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+      color: var(--ink-900);
+    }
+    .btn-cart {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-900);
+      color: #ffffff;
+      border: 1px solid var(--ink-900);
+      border-radius: 4px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-std);
+      white-space: nowrap;
+    }
+    .btn-cart:hover { background: var(--ink-700); }
+    .cart-badge {
+      min-width: 22px;
+      height: 22px;
+      padding-inline: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Sticky Dark Jump-Nav Bar (Sparkasse pattern) */
+    .jump-nav {
+      background: var(--surface-dark);
+      color: var(--ink-inverse);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .jump-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      padding-block: 8px;
+      margin: 0;
+      list-style: none;
+    }
+    .jump-nav-list::-webkit-scrollbar { display: none; }
+    .jump-nav-list a {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-inverse-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: background-color 0.18s var(--ease-std), color 0.18s var(--ease-std);
+    }
+    .jump-nav-list a:hover,
+    .jump-nav-list a.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .header-main { flex-wrap: wrap; }
+      .header-search { order: 3; width: 100%; flex-basis: 100%; }
+      .brand-region { display: none; }
+    }
+
+    /* =========================================================
+       2. SECTION RHYTHM & TYPOGRAPHY SYSTEM
+       ========================================================= */
+    .section-white { background: var(--bg-surface); border-bottom: 1px solid var(--border); }
+    .section-ground { background: var(--bg-ground); border-bottom: 1px solid var(--border); }
+    .section-alt { background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+    .section-pad { padding-block: clamp(44px, 5.5vw, 76px); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-600);
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3.6vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      color: var(--ink-900);
+    }
+    h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--ink-900);
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      color: var(--ink-900);
+    }
+    .lead {
+      font-size: clamp(1rem, 1.25vw, 1.1rem);
+      color: var(--ink-600);
+      max-width: 60ch;
+      margin: 0 0 24px;
+    }
+
+    /* =========================================================
+       3. HERO & CASCADING VEHICLE FINDER
+       ========================================================= */
+    .hero-grid {
+      display: grid;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.08fr 0.92fr; }
+    }
+
+    .vehicle-finder {
+      background: var(--bg-ground);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .finder-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .finder-head strong { font-size: 15px; }
+    .finder-count {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--status-verified);
+      background: var(--accent-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .finder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .finder-grid { grid-template-columns: 1fr; }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+    .field-select {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink-900);
+      cursor: pointer;
+    }
+    .field-select:disabled {
+      background: var(--bg-alt);
+      color: var(--ink-400);
+      cursor: not-allowed;
+    }
+    .finder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-std), transform 0.15s var(--ease-std);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-900);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-std), border-color 0.18s var(--ease-std);
+    }
+    .btn-secondary:hover { background: var(--bg-alt); border-color: var(--ink-900); }
+
+    .oem-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--ink-600);
+    }
+    .oem-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .oem-chip:hover { border-color: var(--accent); background: var(--accent-tint); }
+
+    /* Hero Right Column: Sharp Framing + 1px Telemetry Bento */
+    .hero-visual-stack {
+      display: grid;
+      gap: 12px;
+    }
+    .hero-photo-frame {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg-alt);
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .telemetry-cell {
+      background: var(--bg-surface);
+      padding: 14px 16px;
+    }
+    .telemetry-val {
+      display: block;
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+    }
+    .telemetry-lbl {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-600);
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       4. STRUCTURED CATEGORY HAIRLINE BENTO GRID
+       ========================================================= */
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .category-bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) { .category-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .category-bento { grid-template-columns: 1fr; } }
+
+    .cat-tile {
+      background: var(--bg-surface);
+      padding: 24px;
+      text-align: left;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color 0.18s var(--ease-std);
+    }
+    .cat-tile:hover,
+    .cat-tile.active {
+      background: var(--accent-tint);
+    }
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cat-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-600);
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-600);
+    }
+    .cat-tile h3 {
+      font-size: 1.12rem;
+      margin: 2px 0 0;
+    }
+    .cat-subparts {
+      font-size: 13.5px;
+      color: var(--ink-600);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .cat-arrow {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-900);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-tile:hover .cat-arrow { color: var(--accent-hover); }
+
+    /* =========================================================
+       5. HIGH-DENSITY OEM PARTS CATALOG (BIG BANG DISCIPLINE)
+       ========================================================= */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .filter-pill.active {
+      background: var(--ink-900);
+      color: #ffffff;
+      border-color: var(--ink-900);
+    }
+    .active-vehicle-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .active-vehicle-banner.visible { display: flex; flex-wrap: wrap; }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 1180px) { .parts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .parts-grid { grid-template-columns: 1fr; } }
+
+    .part-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.18s var(--ease-std);
+    }
+    .part-card:hover { border-color: var(--ink-900); }
+    .part-media {
+      position: relative;
+      background: var(--bg-ground);
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .part-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s var(--ease-std);
+    }
+    .part-card:hover .part-media img { transform: scale(1.03); }
+
+    .badge-savings {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--status-savings);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .badge-stock {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      color: var(--status-verified);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .part-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .part-oem-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-ground);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-700);
+    }
+    .part-oem-box span:first-child { font-size: 10.5px; color: var(--ink-400); text-transform: uppercase; }
+    .part-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--ink-900);
+    }
+    .part-meta {
+      font-size: 12.5px;
+      color: var(--ink-600);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .part-price-stack {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .price-now {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+    .price-oem-ref {
+      font-size: 12.5px;
+      color: var(--ink-400);
+      text-decoration: line-through;
+    }
+    .price-ship {
+      font-size: 12px;
+      color: var(--ink-600);
+    }
+    .btn-add-part {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s var(--ease-std);
+    }
+    .btn-add-part:hover { background: var(--accent-hover); }
+
+    /* =========================================================
+       6. IN-DEPTH SEO BUYER GUIDE & COMPARISON TABLE
+       ========================================================= */
+    .seo-layout {
+      display: grid;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .seo-layout { grid-template-columns: 280px 1fr; }
+    }
+    .seo-toc {
+      position: sticky;
+      top: 134px;
+      background: var(--bg-ground);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+    }
+    .seo-toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-600);
+      margin: 0 0 12px;
+    }
+    .seo-toc ol {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-700);
+    }
+    .seo-toc a:hover { color: var(--accent-hover); text-decoration: underline; }
+    @media (max-width: 1023px) { .seo-toc { position: static; } }
+
+    .seo-article {
+      min-width: 0;
+      display: grid;
+      gap: 28px;
+    }
+    .seo-block p {
+      max-width: 72ch;
+      color: var(--ink-700);
+      margin: 0 0 12px;
+    }
+    .seo-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 10px;
+      max-width: 72ch;
+    }
+    .seo-checklist li {
+      padding: 12px 14px;
+      background: var(--bg-ground);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 14.5px;
+      color: var(--ink-700);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-surface);
+    }
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 14px;
+    }
+    .comp-table th,
+    .comp-table td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .comp-table thead th {
+      background: var(--surface-dark);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .comp-table thead th.col-highlight {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .comp-table tbody tr:last-child td { border-bottom: 0; }
+    .comp-table tbody tr:nth-child(even) td { background: var(--bg-ground); }
+    .comp-table td.col-highlight {
+      font-weight: 600;
+      color: var(--ink-900);
+      background: var(--accent-tint) !important;
+    }
+
+    /* Schema-Ready FAQ Accordion */
+    .faq-list {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .faq-btn:hover { background: var(--bg-ground); }
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .faq-panel {
+      display: none;
+      padding: 0 18px 16px;
+      color: var(--ink-600);
+      font-size: 14.5px;
+      max-width: 72ch;
+    }
+    .faq-item.open .faq-panel { display: block; }
+
+    /* =========================================================
+       7. TRUST, SCRAPYARD NETWORK & LOGISTICS (MANŠPED / SPARKASSE)
+       ========================================================= */
+    .logistics-grid {
+      display: grid;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    @media (min-width: 980px) {
+      .logistics-grid { grid-template-columns: 1.05fr 0.95fr; }
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 600px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-cell {
+      background: var(--bg-surface);
+      padding: 20px;
+    }
+    .step-index {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-900);
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 10px;
+    }
+    .step-cell p {
+      font-size: 13.5px;
+      color: var(--ink-600);
+      margin: 0;
+    }
+
+    /* Monochrome 1px-framed Compliance Badges (Manšped pattern) */
+    .compliance-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) { .compliance-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .cert-badge {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .cert-badge strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-900);
+      letter-spacing: 0.04em;
+    }
+    .cert-badge span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-600);
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       8. MULTI-COLUMN INSTITUTIONAL FOOTER
+       ========================================================= */
+    .site-footer {
+      background: var(--surface-dark);
+      color: var(--ink-inverse);
+    }
+    .footer-top {
+      padding-block: 52px 40px;
+      display: grid;
+      gap: 28px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    @media (max-width: 1024px) { .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-inverse-muted);
+    }
+    .footer-col a:hover { color: #ffffff; text-decoration: underline; }
+    .footer-legal {
+      background: var(--surface-darker);
+      border-top: 1px solid var(--border-dark);
+      padding-block: 16px;
+      font-size: 12.5px;
+      color: var(--ink-inverse-muted);
+    }
+    .footer-legal-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-legal-links a:hover { color: #ffffff; }
+
+    /* =========================================================
+       9. SLIDE-OUT CART DRAWER & TOAST (SHADOW RESERVED FOR OVERLAYS)
+       ========================================================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 18, 23, 0.55);
+      z-index: 95;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--bg-surface);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(104%);
+      transition: transform 0.24s var(--ease-std);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.22);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h3 { margin: 0; font-size: 1.15rem; }
+    .btn-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-ground);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .drawer-guarantee {
+      background: var(--accent-tint);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      font-size: 12.5px;
+      color: var(--status-verified);
+      font-weight: 600;
+    }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .cart-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg-ground);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .cart-row img { width: 60px; height: 48px; object-fit: cover; border-radius: 4px; }
+    .qty-bar { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-ground);
+      display: grid;
+      gap: 10px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--ink-600);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-900);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(140%);
+      background: var(--surface-darker);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 120;
+      transition: transform 0.22s var(--ease-std);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tier 1: Institutional Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-trust">
+        <span><i class="dot-green" aria-hidden="true"></i> 50+ milijonov originalnih rabljenih delov</span>
+        <span><i class="dot-green" aria-hidden="true"></i> 14-dnevna garancija vračila kupnine</span>
+        <span><i class="dot-green" aria-hidden="true"></i> Dostava v Slovenijo: 2–5 delovnih dni</span>
+      </div>
+      <div class="utility-links">
+        <a href="#seo-vodic">Vodič za OEM kodo</a>
+        <a href="#mreza-logistika">4.600+ avtoodpadov</a>
+        <a href="#faq">Pomoč kupcem</a>
+        <span>SL · EUR (€)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 2: Sticky Marketplace Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#iskalnik" class="brand-logo" aria-label="Used Car Parts Store Template domača stran">
+        <span class="brand-mark">A</span>
+        <span>USED CAR PARTS</span>
+        <span class="brand-region">Store Template</span>
+      </a>
+
+      <form id="oemSearchForm" class="header-search" role="search" aria-label="Iskanje avtodelov po OEM kodi ali nazivu">
+        <input id="oemSearchInput" type="search" placeholder="Išči po OEM kodi ali nazivu dela (npr. 04L 253 010 B, žaromet, katalizator)..." />
+        <button type="submit" class="search-submit">Išči dele</button>
+      </form>
+
+      <div class="header-actions">
+        <button id="vehicleTriggerBtn" type="button" class="btn-vehicle-trigger">
+          <span id="vehicleTriggerLabel">Izberi vozilo</span>
+        </button>
+        <button id="openCartBtn" type="button" class="btn-cart" aria-label="Odpri košarico">
+          <span>Košarica</span>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tier 3: Sticky Dark Jump-Nav (Sparkasse institutional navigation pattern) -->
+    <nav class="jump-nav" aria-label="Hitra navigacija po strani">
+      <div class="container">
+        <ul class="jump-nav-list">
+          <li><a href="#iskalnik" class="active">Iskalnik vozila</a></li>
+          <li><a href="#kategorije">Kategorije avtodelov</a></li>
+          <li><a href="#katalog">Preverjeni OEM deli</a></li>
+          <li><a href="#seo-vodic">Vodič za izbiro po OEM kodi</a></li>
+          <li><a href="#primerjava">OEM vs. neoriginalno</a></li>
+          <li><a href="#mreza-logistika">Avtoodpadi in dostava</a></li>
+          <li><a href="#faq">Pogosta vprašanja</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO & VEHICLE FINDER (ENTERPRISE SPLIT)
+         ========================================================= -->
+    <section id="iskalnik" class="section-white section-pad">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Evropska tržnica rabljenih avtodelov</span>
+          <h1>Originalni rabljeni avtodeli po OEM številki — preverjeni in na zalogi.</h1>
+          <p class="lead">
+            Sodobna predloga spletne tržnice povezuje več kot 4.600 certificiranih evropskih avtoodpadov na enem mestu. Izberite svoje vozilo ali vpišite OEM kodo dela ter prihranite do 70 % v primerjavi z novimi tovarniškimi deli — s 14-dnevno garancijo vračila.
+          </p>
+
+          <!-- Interactive Cascading Vehicle Finder -->
+          <div class="vehicle-finder" aria-labelledby="finderHeading">
+            <div class="finder-head">
+              <strong id="finderHeading">Hitri iskalnik po vozilu (Znamka → Model → Letnik → Motor)</strong>
+              <span id="finderLiveCount" class="finder-count">50.420.000+ delov na zalogi</span>
+            </div>
+            <div class="finder-grid">
+              <div class="field-group">
+                <label for="selMake">1. Znamka vozila</label>
+                <select id="selMake" class="field-select">
+                  <option value="">Izberite znamko...</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="selModel">2. Model</label>
+                <select id="selModel" class="field-select" disabled>
+                  <option value="">Najprej izberite znamko</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="selYear">3. Letnik</label>
+                <select id="selYear" class="field-select" disabled>
+                  <option value="">Izberite letnik</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="selEngine">4. Motor / pogon</label>
+                <select id="selEngine" class="field-select" disabled>
+                  <option value="">Izberite motor</option>
+                </select>
+              </div>
+            </div>
+            <div class="finder-actions">
+              <button id="applyVehicleBtn" type="button" class="btn-primary">Prikaži združljive dele →</button>
+              <button id="resetVehicleBtn" type="button" class="btn-secondary">Ponastavi izbiro</button>
+            </div>
+            <div class="oem-quick-chips">
+              <span>Pogoste OEM kode:</span>
+              <button type="button" class="oem-chip" data-oem="04L 253 010 B">04L 253 010 B</button>
+              <button type="button" class="oem-chip" data-oem="5G1 941 006">5G1 941 006</button>
+              <button type="button" class="oem-chip" data-oem="03L 131 512 DQ">03L 131 512 DQ</button>
+              <button type="button" class="oem-chip" data-oem="8K0 907 401">8K0 907 401</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-stack">
+          <div class="hero-photo-frame">
+            <img src="./assets/hero-automotive.jpg" alt="Originalni rabljeni OEM avtodeli: turbopolnilnik, LED žaromet in zavorni disk na delovni površini" />
+          </div>
+          <div class="telemetry-strip" aria-label="Ključni podatki mreže avtoodpadov">
+            <div class="telemetry-cell">
+              <span class="telemetry-val">50,4M+</span>
+              <span class="telemetry-lbl">Aktivnih OEM oglasov</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-val">4.680+</span>
+              <span class="telemetry-lbl">Evropskih avtoodpadov</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-val">14 dni</span>
+              <span class="telemetry-lbl">Brezpogojno vračilo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STRUCTURED CATEGORY BENTO GRID (1PX HAIRLINE DISCIPLINE)
+         ========================================================= -->
+    <section id="kategorije" class="section-ground section-pad">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Glavne skupine rezervnih delov</span>
+            <h2>Kategorije rabljenih originalnih avtodelov</h2>
+          </div>
+          <p class="lead" style="margin:0;font-size:14.5px;">Izberite kategorijo za neposredno filtriranje preverjenih kosov z vpisano OEM kodo.</p>
+        </div>
+
+        <div class="category-bento" role="list">
+          <button type="button" class="cat-tile" data-cat-jump="motor" role="listitem">
+            <div class="cat-top">
+              <span class="cat-num">01</span>
+              <span class="cat-count">8.420.000+ delov</span>
+            </div>
+            <h3>Motor in pogon</h3>
+            <p class="cat-subparts">Turbopolnilniki, menjalniki, katalizatorji, EGR ventili, DPF filtri, injektorji in vztrajniki.</p>
+            <span class="cat-arrow">Odpri kategorijo →</span>
+          </button>
+
+          <button type="button" class="cat-tile" data-cat-jump="karoserija" role="listitem">
+            <div class="cat-top">
+              <span class="cat-num">02</span>
+              <span class="cat-count">11.150.000+ delov</span>
+            </div>
+            <h3>Karoserija</h3>
+            <p class="cat-subparts">Sprednji in zadnji odbijači, blatniki, pokrovi motorja, vrata, ogledala in nosilci v barvi vozila.</p>
+            <span class="cat-arrow">Odpri kategorijo →</span>
+          </button>
+
+          <button type="button" class="cat-tile" data-cat-jump="luci" role="listitem">
+            <div class="cat-top">
+              <span class="cat-num">03</span>
+              <span class="cat-count">4.890.000+ delov</span>
+            </div>
+            <h3>Luči in svetila</h3>
+            <p class="cat-subparts">Originalni LED, Matrix in Xenon žarometi, zadnje luči, meglenke ter krmilniki žarometov.</p>
+            <span class="cat-arrow">Odpri kategorijo →</span>
+          </button>
+
+          <button type="button" class="cat-tile" data-cat-jump="podvozje" role="listitem">
+            <div class="cat-top">
+              <span class="cat-num">04</span>
+              <span class="cat-count">6.740.000+ delov</span>
+            </div>
+            <h3>Podvozje in zavore</h3>
+            <p class="cat-subparts">ABS črpalke, zavorne čeljusti, krmilne letve, amortizerji, pesto kolesa in osi.</p>
+            <span class="cat-arrow">Odpri kategorijo →</span>
+          </button>
+
+          <button type="button" class="cat-tile" data-cat-jump="elektronika" role="listitem">
+            <div class="cat-top">
+              <span class="cat-num">05</span>
+              <span class="cat-count">9.610.000+ delov</span>
+            </div>
+            <h3>Elektronika in senzorji</h3>
+            <p class="cat-subparts">Motorni računalniki (ECU), BCM moduli, parkirni senzorji, radarji ACC, števci in ključavnice.</p>
+            <span class="cat-arrow">Odpri kategorijo →</span>
+          </button>
+
+          <button type="button" class="cat-tile" data-cat-jump="notranjost" role="listitem">
+            <div class="cat-top">
+              <span class="cat-num">06</span>
+              <span class="cat-count">9.610.000+ delov</span>
+            </div>
+            <h3>Notranjost in udobje</h3>
+            <p class="cat-subparts">Multimedijske enote, volani, zračne blazine, stikala oken, klimatronik plošče in sedeži.</p>
+            <span class="cat-arrow">Odpri kategorijo →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HIGH-DENSITY LIVE OEM CATALOG (BIG BANG SCANNABILITY)
+         ========================================================= -->
+    <section id="katalog" class="section-white section-pad">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Neposredno iz zaloge evropskih avtoodpadov</span>
+            <h2>Preverjeni originalni deli na zalogi</h2>
+          </div>
+          <span id="catalogResultCount" style="font-size:14px;color:var(--ink-600);font-weight:600;">Prikazanih 8 delov</span>
+        </div>
+
+        <div id="activeVehicleBanner" class="active-vehicle-banner" role="status">
+          <span id="activeVehicleText"></span>
+          <button id="clearVehicleFilterBtn" type="button" class="btn-secondary" style="padding:5px 12px;font-size:12.5px;">Odstrani filter vozila</button>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div id="catalogPills" class="filter-pills" role="tablist" aria-label="Filtriranje po kategoriji">
+            <button type="button" class="filter-pill active" data-cat="all">Vsi deli</button>
+            <button type="button" class="filter-pill" data-cat="motor">Motor in pogon</button>
+            <button type="button" class="filter-pill" data-cat="karoserija">Karoserija</button>
+            <button type="button" class="filter-pill" data-cat="luci">Luči in svetila</button>
+            <button type="button" class="filter-pill" data-cat="podvozje">Podvozje in zavore</button>
+            <button type="button" class="filter-pill" data-cat="elektronika">Elektronika</button>
+            <button type="button" class="filter-pill" data-cat="notranjost">Notranjost</button>
+          </div>
+          <select id="sortPartsSelect" class="field-select" style="width:auto;min-width:210px;" aria-label="Razvrsti dele">
+            <option value="featured">Razvrsti: Priporočeno</option>
+            <option value="price-asc">Cena: najnižja najprej</option>
+            <option value="price-desc">Cena: najvišja najprej</option>
+            <option value="savings">Največji prihranek (%)</option>
+          </select>
+        </div>
+
+        <div id="partsGrid" class="parts-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         IN-DEPTH SEO CONTENT & BUYER GUIDE (SLOVENIA)
+         ========================================================= -->
+    <section id="seo-vodic" class="section-ground section-pad">
+      <div class="container">
+        <span class="eyebrow">Strokovni vodič za kupce v Sloveniji</span>
+        <h2 style="max-width:34ch;margin-bottom:28px;">Kako izbrati in preveriti rabljene originalne avtodele po OEM številki</h2>
+
+        <div class="seo-layout">
+          <aside class="seo-toc" aria-label="Kazalo vodiča">
+            <p class="seo-toc-title">Vsebina vodiča</p>
+            <ol>
+              <li><a href="#kaj-je-oem">Kaj je OEM številka in kje jo najdete</a></li>
+              <li><a href="#kako-preveriti">4 koraki za varno preverjanje pred nakupom</a></li>
+              <li><a href="#primerjava">Primerjava: rabljen OEM vs. nov del vs. nadomestek</a></li>
+              <li><a href="#tipicni-deli">Kdaj se rabljen original najbolj splača</a></li>
+              <li><a href="#faq">Pogosta vprašanja slovenskih kupcev</a></li>
+            </ol>
+          </aside>
+
+          <article class="seo-article">
+            <div id="kaj-je-oem" class="seo-block">
+              <h3>1. Kaj je OEM številka in zakaj je ključna pri nakupu rabljenih delov</h3>
+              <p>
+                <strong>OEM številka</strong> (<em>Original Equipment Manufacturer</em>) je edinstvena tovarniška oznaka, ki jo proizvajalec vozila dodeli vsakemu posameznemu sestavnemu delu — od zavorne čeljusti in žarometa do katalizatorja, menjalnika ali elektronskega modula ECU. Dva na videz enaka avtomobila istega letnika imata lahko različne konektorje, nosilce ali programske različice, zato samo podatek o znamki in modelu pogosto ni dovolj.
+              </p>
+              <p>
+                Pri nakupu prek tržnice rabljenih avtodelov vpišete natančno OEM kodo (na primer <code>03L 131 512 DQ</code> za hladilnik EGR pri motorjih VAG 2.0 TDI ali <code>5G1 941 006</code> za desni žaromet VW Golf VII). Sistem takoj prikaže dele iz evropskih avtoodpadov z identično tovarniško oznako, dejanskimi fotografijami kosa in podatki o donorskem vozilu.
+              </p>
+            </div>
+
+            <div id="kako-preveriti" class="seo-block">
+              <h3>2. Štirje koraki za zanesljivo preverjanje dela pred naročilom</h3>
+              <ul class="seo-checklist">
+                <li><strong>Odčitajte OEM kodo z obstoječega dela:</strong> Poiščite vtisnjeno oznako na ohišju ali nalepko s črtno kodo. Posebno pozornost namenite zadnjim črkam (revizija dela), ki pri elektroniki in senzorjih določajo združljivost.</li>
+                <li><strong>Preverite fotografije nosilcev in konektorjev:</strong> Pri karoseriji in lučeh vedno preglejte vse pritrditvene ušesce ter število pinov na električnem priključku.</li>
+                <li><strong>Upoštevajte poreklo in prevožene kilometre donorskega vozila:</strong> Pri mehanskih sklopih (menjalnik, turbopolnilnik, katalizator, zavorni sistem) raje izberite kose iz mlajših vozil z manj prevoženimi kilometri.</li>
+                <li><strong>Zavarujte se s 14-dnevno garancijo vračila:</strong> Ob prevzemu paketa del čim prej preglejte skupaj z mehanikom — če del ne ustreza ali ob testu pokaže napako, uveljavljajte 14-dnevno vračilo kupnine.</li>
+              </ul>
+            </div>
+
+            <div id="primerjava" class="seo-block">
+              <h3>3. Primerjava: rabljen originalni OEM del, nov original ali neoriginalni nadomestek</h3>
+              <p>
+                Slovenski vozniki in serviserji se pri popravilu starejšega ali srednje starega vozila najpogosteje odločajo med tremi možnostmi. Spodnja primerjava jasno pokaže razlike v prileganju, stroških in zanesljivosti:
+              </p>
+              <div class="table-wrap">
+                <table class="comp-table">
+                  <thead>
+                    <tr>
+                      <th>Kriterij</th>
+                      <th class="col-highlight">Rabljen originalni OEM del (Tržnica)</th>
+                      <th>Nov originalni del (pooblaščeni servis)</th>
+                      <th>Neoriginalni nadomestni del (Aftermarket)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Cena glede na nov OEM</strong></td>
+                      <td class="col-highlight">50 % – 75 % nižja cena</td>
+                      <td>100 % (najvišji strošek)</td>
+                      <td>30 % – 55 % nižja cena</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tovarniško prileganje</strong></td>
+                      <td class="col-highlight">100 % originalne tolerance in konektorji</td>
+                      <td>100 % originalne tolerance</td>
+                      <td>Pogosta odstopanja pri odbijačih, lučeh in elektroniki</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Kakovost materialov</strong></td>
+                      <td class="col-highlight">Prva vgradnja proizvajalca (OEM)</td>
+                      <td>Prva vgradnja proizvajalca (OEM)</td>
+                      <td>Nihajoča kakovost glede na cenovni razred</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Garancija in varnost nakupa</strong></td>
+                      <td class="col-highlight">14-dnevna garancija vračila kupnine</td>
+                      <td>1–2 leti garancije</td>
+                      <td>Odvisno od trgovca; brez zagotovila za elektroniko</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Dobavljivost v Sloveniji</strong></td>
+                      <td class="col-highlight">2–5 delovnih dni iz 4.600+ avtoodpadov</td>
+                      <td>Pogosto naročilo iz centralnega skladišča (5–14 dni)</td>
+                      <td>Hitra za potrošni material, slaba za specifične module</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Okoljski odtis</strong></td>
+                      <td class="col-highlight">Krožno gospodarstvo — do 80 % manj izpustov CO₂</td>
+                      <td>Visok ogljični odtis nove proizvodnje</td>
+                      <td>Visok odtis nove proizvodnje in krajša življenjska doba</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="tipicni-deli" class="seo-block">
+              <h3>4. Pri katerih sklopih se rabljen originalni del v praksi najbolj obrestuje</h3>
+              <p>
+                Medtem ko potrošne dele (zavorne ploščice, oljne filtre, jermene) vedno kupujete nove, so <strong>rabljeni originalni avtodeli</strong> z naskokom najbolj smiselna izbira za dražje tovarniške sklope: <strong>LED in Xenon žarometi, menjalniki, turbopolnilniki, katalizatorji, ABS enote, motorni računalniki (ECU)</strong> ter lakirani <strong>karoserijski deli</strong> (vrata, odbijači, blatniki), kjer pogosto najdete kos točno v originalni barvni kodi svojega vozila brez dodatnega ličanja.
+              </p>
+            </div>
+
+            <div id="faq" class="seo-block">
+              <h3>5. Pogosta vprašanja (FAQ)</h3>
+              <div class="faq-list" id="faqList">
+                <div class="faq-item open">
+                  <button type="button" class="faq-btn" aria-expanded="true">
+                    <span>Kje na avtomobilskem delu najdem originalno OEM številko?</span>
+                    <span class="faq-icon">−</span>
+                  </button>
+                  <div class="faq-panel">
+                    OEM številka je vtisnjena neposredno v aluminijasto ali plastično ohišje dela oziroma natisnjena na beli nalepki ob črtni kodi. Če dela še niste demontirali, vam lahko natančno OEM kodo odčita serviser prek številke šasije (VIN).
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false">
+                    <span>Kako deluje 14-dnevna garancija vračila za kupce iz Slovenije?</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-panel">
+                    V 14 koledarskih dneh od prejema paketa oddate spletni zahtevek za vračilo. Izberete razlog (del ne ustreza, poškodba pri transportu ali okvara), kurir prevzame paket na vašem naslovu, kupnino pa prejmete nazaj na isti plačilni način.
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false">
+                    <span>Ali so elektronski moduli (ECU, ABS, BCM) pripravljeni za takojšnjo vgradnjo?</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-panel">
+                    Vsi elektronski kosi so pred demontažo testirani na donorskem vozilu. Pri novejših vozilih (VW/Audi, BMW, Mercedes-Benz) je po fizični vgradnji pogosto potrebno kodiranje oziroma prilagoditev modula na VIN vašega vozila pri avtoelektričarju.
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false">
+                    <span>Ali lahko kupim del tudi kot slovensko podjetje ali avtoservis (DDV račun)?</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-panel">
+                    Da. Pri zaključku nakupa vpišete podatke podjetja in veljavno ID številko za DDV (SI...). Za vsako naročilo samodejno prejmete veljaven elektronski račun za knjiženje stroškov servisa.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TRUST, SCRAPYARD NETWORK & LOGISTICS (MANŠPED / SPARKASSE)
+         ========================================================= -->
+    <section id="mreza-logistika" class="section-white section-pad">
+      <div class="container logistics-grid">
+        <div>
+          <span class="eyebrow">Sledljiva evropska dobavna veriga</span>
+          <h2>Kako poteka pot dela od avtoodpada do vašega servisa v Sloveniji</h2>
+          <p class="lead">
+            Vsak avtoodpad v partnerski mreži sledi enotnemu standardu katalogizacije, fotografiranja in zaščitnega pakiranja, zato natančno veste, kateri kos kupujete.
+          </p>
+
+          <div class="steps-grid">
+            <div class="step-cell">
+              <span class="step-index">01</span>
+              <h3>Demontaža in kontrola</h3>
+              <p>Certificirani avtoodpadi v EU skrbno demontirajo del, zabeležijo VIN, letnik ter kilometre donorskega vozila.</p>
+            </div>
+            <div class="step-cell">
+              <span class="step-index">02</span>
+              <h3>Vnos OEM kode in fotografij</h3>
+              <p>Vsak del prejme svojo črtno kodo, preverjeno OEM številko ter dejanske studijske fotografije brez retuširanja.</p>
+            </div>
+            <div class="step-cell">
+              <span class="step-index">03</span>
+              <h3>Zaščitno pakiranje</h3>
+              <p>Krhki deli (žarometi, elektronika, karoserija) so pakirani v ojačane škatle ali palete za varen mednarodni transport.</p>
+            </div>
+            <div class="step-cell">
+              <span class="step-index">04</span>
+              <h3>Dostava v Slovenijo (2–5 dni)</h3>
+              <p>Sledljiva dostava prek DPD, GLS ali DHL neposredno na dom ali v vaš avtoservis — s 14-dnevno garancijo vračila.</p>
+            </div>
+          </div>
+
+          <div class="compliance-row" aria-label="Jamstva kakovosti in logistike">
+            <div class="cert-badge">
+              <strong>14 DNI</strong>
+              <span>Garancija vračila</span>
+            </div>
+            <div class="cert-badge">
+              <strong>OEM KODE</strong>
+              <span>100 % preverjeni opisi</span>
+            </div>
+            <div class="cert-badge">
+              <strong>DPD · GLS · DHL</strong>
+              <span>Sledljiva dostava</span>
+            </div>
+            <div class="cert-badge">
+              <strong>B2B / DDV</strong>
+              <span>Računi za servise</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo-frame">
+          <img src="./assets/scrapyard-logistics.jpg" alt="Certificirano skladišče evropskega avtoodpada s črtnimi kodami OEM delov in pregledom pred odpremo" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MULTI-COLUMN MARKETPLACE FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <h4>Used Car Parts Store Template</h4>
+        <p style="font-size:13.5px;color:var(--ink-inverse-muted);margin:0 0 12px;line-height:1.55;">
+          Sodobna predloga evropske tržnice originalnih rabljenih avtodelov. Več kot 50 milijonov kosov iz preverjenih avtoodpadov z dostavo po celotni Sloveniji.
+        </p>
+        <p style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-inverse);margin:0;">podpora@autoparts-template.si</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Priljubljene znamke</h4>
+        <ul>
+          <li><a href="#katalog" data-brand-jump="Volkswagen">Rabljeni deli Volkswagen</a></li>
+          <li><a href="#katalog" data-brand-jump="BMW">Rabljeni deli BMW</a></li>
+          <li><a href="#katalog" data-brand-jump="Audi">Rabljeni deli Audi</a></li>
+          <li><a href="#katalog" data-brand-jump="Renault">Rabljeni deli Renault</a></li>
+          <li><a href="#katalog" data-brand-jump="Škoda">Rabljeni deli Škoda</a></li>
+          <li><a href="#katalog" data-brand-jump="Mercedes-Benz">Rabljeni deli Mercedes-Benz</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategorije delov</h4>
+        <ul>
+          <li><a href="#katalog" data-cat-jump="motor">Motor, turbopolnilniki in menjalniki</a></li>
+          <li><a href="#katalog" data-cat-jump="karoserija">Karoserija in odbijači</a></li>
+          <li><a href="#katalog" data-cat-jump="luci">LED / Xenon žarometi in luči</a></li>
+          <li><a href="#katalog" data-cat-jump="podvozje">Podvozje, ABS in zavorni sistem</a></li>
+          <li><a href="#katalog" data-cat-jump="elektronika">Elektronika, ECU in senzorji</a></li>
+          <li><a href="#katalog" data-cat-jump="notranjost">Notranjost in zračne blazine</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Za kupce in servise</h4>
+        <ul>
+          <li><a href="#seo-vodic">Vodič za iskanje po OEM kodi</a></li>
+          <li><a href="#primerjava">Primerjava OEM vs. neoriginalno</a></li>
+          <li><a href="#mreza-logistika">14-dnevna garancija vračila</a></li>
+          <li><a href="#mreza-logistika">Dostava v Slovenijo (DPD / GLS)</a></li>
+          <li><a href="#faq">Pogosta vprašanja (FAQ)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pravne informacije</h4>
+        <ul>
+          <li><a href="#mreza-logistika">Splošni pogoji poslovanja</a></li>
+          <li><a href="#mreza-logistika">Politika vračil in reklamacij</a></li>
+          <li><a href="#mreza-logistika">Varstvo osebnih podatkov (GDPR)</a></li>
+          <li><a href="#mreza-logistika">Nastavitve piškotkov</a></li>
+          <li><a href="#mreza-logistika">Za avtoodpade — postanite partner</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <div class="container footer-legal-inner">
+        <span>© 2026 Used Car Parts Store Template. Vse pravice pridržane.</span>
+        <div class="footer-legal-links">
+          <span>Cene vključujejo DDV</span>
+          <span>14-dnevna garancija vračila</span>
+          <span>SSL varno plačilo</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Košarica rabljenih avtodelov">
+    <div class="drawer-head">
+      <h3>Vaša košarica</h3>
+      <button id="closeCartBtn" type="button" class="btn-close" aria-label="Zapri košarico">✕</button>
+    </div>
+    <div class="drawer-guarantee">✓ Vsak nakup vključuje 14-dnevno garancijo vračila kupnine</div>
+    <div id="cartItems" class="drawer-items"></div>
+    <div class="drawer-foot">
+      <div class="summary-line"><span>Vmesni seštevek</span><span id="cartSubtotal">0,00 €</span></div>
+      <div class="summary-line"><span>Sledljiva dostava v Slovenijo</span><span id="cartShipping">0,00 €</span></div>
+      <div class="summary-total"><span>Skupaj za plačilo</span><span id="cartTotal">0,00 €</span></div>
+      <button id="checkoutBtn" type="button" class="btn-primary" style="width:100%;">Nadaljuj na testno naročilo →</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VEHICLES = {
+      'Volkswagen': {
+        'Golf VII (5G1)': { years: ['2013–2016', '2017–2020'], engines: ['2.0 TDI (110 kW)', '1.6 TDI (81 kW)', '1.4 TSI (92 kW)'], count: '1.428.500' },
+        'Passat B8 (3G2)': { years: ['2015–2019', '2020–2023'], engines: ['2.0 TDI (110 kW)', '2.0 TDI BiTurbo (176 kW)', '1.5 TSI (110 kW)'], count: '984.200' },
+        'Tiguan II (AD1)': { years: ['2016–2020', '2021–2024'], engines: ['2.0 TDI 4Motion (140 kW)', '2.0 TDI (110 kW)'], count: '612.800' }
+      },
+      'BMW': {
+        'Serija 3 (F30 / F31)': { years: ['2012–2015', '2016–2019'], engines: ['320d 2.0 (135 kW)', '320d B47 (140 kW)', '318d (110 kW)'], count: '1.195.000' },
+        'Serija 5 (G30 / G31)': { years: ['2017–2020', '2021–2023'], engines: ['520d (140 kW)', '530d xDrive (195 kW)'], count: '548.900' }
+      },
+      'Audi': {
+        'A4 (B8 / B9)': { years: ['2012–2015', '2016–2022'], engines: ['2.0 TDI (110 kW)', '2.0 TDI (140 kW)', '3.0 TDI (160 kW)'], count: '1.310.400' },
+        'A6 (C7 / C8)': { years: ['2014–2018', '2019–2023'], engines: ['2.0 TDI Ultra (140 kW)', '3.0 TDI Quattro (200 kW)'], count: '790.100' }
+      },
+      'Renault': {
+        'Clio IV': { years: ['2013–2016', '2017–2019'], engines: ['1.5 dCi (66 kW)', '0.9 TCe (66 kW)'], count: '724.600' },
+        'Megane IV': { years: ['2016–2020', '2021–2023'], engines: ['1.5 dCi (81 kW)', '1.3 TCe (103 kW)'], count: '518.300' }
+      },
+      'Škoda': {
+        'Octavia III (5E3)': { years: ['2013–2016', '2017–2020'], engines: ['2.0 TDI (110 kW)', '1.6 TDI (85 kW)', '1.4 TSI (110 kW)'], count: '892.400' },
+        'Superb III (3V3)': { years: ['2015–2019', '2020–2023'], engines: ['2.0 TDI (140 kW)', '2.0 TDI (110 kW)'], count: '435.900' }
+      },
+      'Mercedes-Benz': {
+        'Razred C (W205)': { years: ['2014–2018', '2019–2021'], engines: ['C 220d (125 kW)', 'C 200d (118 kW)'], count: '845.100' },
+        'Razred E (W213)': { years: ['2016–2020', '2021–2023'], engines: ['E 220d (143 kW)', 'E 300d (180 kW)'], count: '489.700' }
+      }
+    };
+
+    const PARTS = [
+      {
+        id: 'turbo-vag',
+        category: 'motor',
+        brand: 'Volkswagen',
+        models: ['Volkswagen', 'Škoda', 'Audi'],
+        oem: '04L 253 010 B',
+        title: 'Originalni turbopolnilnik 2.0 TDI (110 kW)',
+        meta: 'VW Golf VII / Passat B8 / Octavia III · 114.200 km · Avtoodpad: Nemčija',
+        price: 265,
+        newOemPrice: 890,
+        shipping: 14.90,
+        delivery: 'Dostava v SLO: 2–4 delovne dni',
+        img: './assets/hero-automotive.jpg'
+      },
+      {
+        id: 'led-golf',
+        category: 'luci',
+        brand: 'Volkswagen',
+        models: ['Volkswagen'],
+        oem: '5G1 941 006',
+        title: 'Desni sprednji LED žaromet (kompleten)',
+        meta: 'VW Golf VII (2017–2020) · Vsi nosilci celi · Avtoodpad: Litva',
+        price: 310,
+        newOemPrice: 960,
+        shipping: 16.50,
+        delivery: 'Dostava v SLO: 3–4 delovne dni',
+        img: './assets/hero-automotive.jpg'
+      },
+      {
+        id: 'egr-cooler',
+        category: 'motor',
+        brand: 'Audi',
+        models: ['Audi', 'Volkswagen', 'Škoda'],
+        oem: '03L 131 512 DQ',
+        title: 'Hladilnik in ventil EGR (testirana tesnost)',
+        meta: 'Audi A4 B8 / VW Passat / Škoda Superb · 129.000 km · Avtoodpad: Poljska',
+        price: 118,
+        newOemPrice: 395,
+        shipping: 12.90,
+        delivery: 'Dostava v SLO: 3–5 delovnih dni',
+        img: './assets/parts-showcase.jpg'
+      },
+      {
+        id: 'ecu-audi',
+        category: 'elektronika',
+        brand: 'Audi',
+        models: ['Audi', 'Volkswagen'],
+        oem: '8K0 907 401',
+        title: 'Motorni računalnik ECU Bosch EDC17',
+        meta: 'Audi A4 B8 / A6 C7 2.0 TDI · Brez napak · Avtoodpad: Avstrija',
+        price: 175,
+        newOemPrice: 740,
+        shipping: 11.90,
+        delivery: 'Dostava v SLO: 2–3 delovne dni',
+        img: './assets/parts-showcase.jpg'
+      },
+      {
+        id: 'abs-bmw',
+        category: 'podvozje',
+        brand: 'BMW',
+        models: ['BMW'],
+        oem: '34 51 6 865 402',
+        title: 'ABS / DSC hidravlična črpalka z elektroniko',
+        meta: 'BMW Serija 3 F30 / F31 (320d) · 98.600 km · Avtoodpad: Nemčija',
+        price: 215,
+        newOemPrice: 820,
+        shipping: 14.90,
+        delivery: 'Dostava v SLO: 2–4 delovne dni',
+        img: './assets/hero-automotive.jpg'
+      },
+      {
+        id: 'gearbox-renault',
+        category: 'motor',
+        brand: 'Renault',
+        models: ['Renault'],
+        oem: 'TL4 078',
+        title: '6-stopenjski ročni menjalnik 1.5 dCi',
+        meta: 'Renault Megane IV / Clio IV · 86.400 km · Avtoodpad: Francija',
+        price: 490,
+        newOemPrice: 1850,
+        shipping: 39.00,
+        delivery: 'Paletna dostava v SLO: 3–5 dni',
+        img: './assets/parts-showcase.jpg'
+      },
+      {
+        id: 'bumper-passat',
+        category: 'karoserija',
+        brand: 'Volkswagen',
+        models: ['Volkswagen'],
+        oem: '3G0 807 221',
+        title: 'Sprednji odbijač z odprtinami za PDC (barva LA7W)',
+        meta: 'VW Passat B8 (2015–2019) · Originalen lak · Avtoodpad: Poljska',
+        price: 245,
+        newOemPrice: 680,
+        shipping: 29.00,
+        delivery: 'Dostava v SLO: 3–5 delovnih dni',
+        img: './assets/scrapyard-logistics.jpg'
+      },
+      {
+        id: 'airbag-mb',
+        category: 'notranjost',
+        brand: 'Mercedes-Benz',
+        models: ['Mercedes-Benz'],
+        oem: 'A 205 860 01 02',
+        title: 'Voznikova zračna blazina (volan AMG Line)',
+        meta: 'Mercedes-Benz Razred C W205 / E W213 · Nepoškodovana · Litva',
+        price: 280,
+        newOemPrice: 890,
+        shipping: 14.90,
+        delivery: 'Dostava v SLO: 3–4 delovne dni',
+        img: './assets/parts-showcase.jpg'
+      }
+    ];
+
+    let activeCategory = 'all';
+    let activeSearch = '';
+    let activeVehicle = null;
+    let sortMode = 'featured';
+    let cart = [];
+
+    const selMake = document.getElementById('selMake');
+    const selModel = document.getElementById('selModel');
+    const selYear = document.getElementById('selYear');
+    const selEngine = document.getElementById('selEngine');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._partsToast);
+      window._partsToast = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function formatEur(val) {
+      return val.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    /* Populate Cascading Vehicle Selector */
+    Object.keys(VEHICLES).forEach(make => {
+      const opt = document.createElement('option');
+      opt.value = make;
+      opt.textContent = make;
+      selMake.appendChild(opt);
+    });
+
+    selMake.addEventListener('change', () => {
+      const make = selMake.value;
+      selModel.innerHTML = '<option value="">Izberite model...</option>';
+      selYear.innerHTML = '<option value="">Izberite letnik</option>';
+      selEngine.innerHTML = '<option value="">Izberite motor</option>';
+      selYear.disabled = true;
+      selEngine.disabled = true;
+
+      if (!make) {
+        selModel.disabled = true;
+        document.getElementById('finderLiveCount').textContent = '50.420.000+ delov na zalogi';
+        return;
+      }
+      Object.keys(VEHICLES[make]).forEach(model => {
+        const opt = document.createElement('option');
+        opt.value = model;
+        opt.textContent = model;
+        selModel.appendChild(opt);
+      });
+      selModel.disabled = false;
+      document.getElementById('finderLiveCount').textContent = `${make}: 2.400.000+ delov`;
+    });
+
+    selModel.addEventListener('change', () => {
+      const make = selMake.value;
+      const model = selModel.value;
+      selYear.innerHTML = '<option value="">Izberite letnik...</option>';
+      selEngine.innerHTML = '<option value="">Izberite motor...</option>';
+      if (!make || !model) {
+        selYear.disabled = true;
+        selEngine.disabled = true;
+        return;
+      }
+      const info = VEHICLES[make][model];
+      info.years.forEach(y => {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = y;
+        selYear.appendChild(opt);
+      });
+      info.engines.forEach(e => {
+        const opt = document.createElement('option');
+        opt.value = e;
+        opt.textContent = e;
+        selEngine.appendChild(opt);
+      });
+      selYear.disabled = false;
+      selEngine.disabled = false;
+      document.getElementById('finderLiveCount').textContent = `${info.count} delov za ${model}`;
+    });
+
+    function setVehicleFilter(make, model, year, engine) {
+      if (!make) {
+        activeVehicle = null;
+        document.getElementById('vehicleTriggerBtn').classList.remove('has-car');
+        document.getElementById('vehicleTriggerLabel').textContent = 'Izberi vozilo';
+        document.getElementById('activeVehicleBanner').classList.remove('visible');
+      } else {
+        const label = [make, model, year, engine].filter(Boolean).join(' · ');
+        activeVehicle = { make, label };
+        document.getElementById('vehicleTriggerBtn').classList.add('has-car');
+        document.getElementById('vehicleTriggerLabel').textContent = model ? `${make} ${model.split(' ')[0]}` : make;
+        document.getElementById('activeVehicleText').innerHTML = `<strong>Aktivno vozilo:</strong> ${label}`;
+        document.getElementById('activeVehicleBanner').classList.add('visible');
+      }
+      renderCatalog();
+    }
+
+    document.getElementById('applyVehicleBtn').addEventListener('click', () => {
+      if (!selMake.value) {
+        showToast('Najprej izberite znamko vozila.');
+        selMake.focus();
+        return;
+      }
+      setVehicleFilter(selMake.value, selModel.value, selYear.value, selEngine.value);
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Prikazani deli za ${selMake.value}${selModel.value ? ' ' + selModel.value : ''}.`);
+    });
+
+    function clearVehicle() {
+      selMake.value = '';
+      selMake.dispatchEvent(new Event('change'));
+      setVehicleFilter('', '', '', '');
+    }
+
+    document.getElementById('resetVehicleBtn').addEventListener('click', clearVehicle);
+    document.getElementById('clearVehicleFilterBtn').addEventListener('click', clearVehicle);
+    document.getElementById('vehicleTriggerBtn').addEventListener('click', () => {
+      document.getElementById('iskalnik').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => selMake.focus(), 350);
+    });
+
+    /* OEM Search & Quick OEM Chips */
+    document.getElementById('oemSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      activeSearch = document.getElementById('oemSearchInput').value.trim().toLowerCase();
+      renderCatalog();
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('oemSearchInput').addEventListener('input', e => {
+      activeSearch = e.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+
+    document.querySelectorAll('.oem-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const oem = chip.dataset.oem;
+        document.getElementById('oemSearchInput').value = oem;
+        activeSearch = oem.toLowerCase();
+        activeCategory = 'all';
+        syncCategoryPills();
+        renderCatalog();
+        document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    /* Category & Brand Jump Actions */
+    function syncCategoryPills() {
+      document.querySelectorAll('#catalogPills .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === activeCategory);
+      });
+      document.querySelectorAll('.cat-tile').forEach(tile => {
+        tile.classList.toggle('active', tile.dataset.catJump === activeCategory);
+      });
+    }
+
+    document.querySelectorAll('#catalogPills .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        syncCategoryPills();
+        renderCatalog();
+      });
+    });
+
+    document.querySelectorAll('[data-cat-jump]').forEach(el => {
+      el.addEventListener('click', () => {
+        activeCategory = el.dataset.catJump;
+        syncCategoryPills();
+        renderCatalog();
+        document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('[data-brand-jump]').forEach(el => {
+      el.addEventListener('click', () => {
+        const brand = el.dataset.brandJump;
+        selMake.value = brand;
+        selMake.dispatchEvent(new Event('change'));
+        setVehicleFilter(brand, '', '', '');
+      });
+    });
+
+    document.getElementById('sortPartsSelect').addEventListener('change', e => {
+      sortMode = e.target.value;
+      renderCatalog();
+    });
+
+    /* Render Catalog Grid */
+    function renderCatalog() {
+      const grid = document.getElementById('partsGrid');
+      let list = PARTS.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchVeh = !activeVehicle || p.models.includes(activeVehicle.make);
+        const hay = `${p.oem} ${p.title} ${p.meta} ${p.brand}`.toLowerCase();
+        const matchSearch = !activeSearch || hay.includes(activeSearch);
+        return matchCat && matchVeh && matchSearch;
+      });
+
+      if (sortMode === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sortMode === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sortMode === 'savings') {
+        list.sort((a, b) => ((b.newOemPrice - b.price) / b.newOemPrice) - ((a.newOemPrice - a.price) / a.newOemPrice));
+      }
+
+      document.getElementById('catalogResultCount').textContent = `Prikazanih ${list.length} preverjenih OEM delov`;
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;background:var(--bg-ground);border:1px solid var(--border);border-radius:6px;padding:28px;text-align:center;">
+            <strong>Za izbrano kombinacijo filtrov trenutno ni prikazanega vzorčnega dela.</strong>
+            <p style="margin:6px 0 14px;font-size:14px;color:var(--ink-600);">Poskusite počistiti iskalni niz ali filter vozila za ogled vseh preverjenih OEM delov.</p>
+            <button type="button" class="btn-secondary" id="emptyResetBtn">Prikaži vse dele</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('emptyResetBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            activeCategory = 'all';
+            activeSearch = '';
+            document.getElementById('oemSearchInput').value = '';
+            clearVehicle();
+            syncCategoryPills();
+          });
+        }
+        return;
+      }
+
+      list.forEach(p => {
+        const savingsPct = Math.round(((p.newOemPrice - p.price) / p.newOemPrice) * 100);
+        const card = document.createElement('article');
+        card.className = 'part-card';
+        card.innerHTML = `
+          <div class="part-media">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="badge-savings">Prihranek -${savingsPct} %</span>
+            <span class="badge-stock">● Preverjen OEM · Na zalogi</span>
+          </div>
+          <div class="part-body">
+            <div class="part-oem-box">
+              <span>OEM koda</span>
+              <strong>${p.oem}</strong>
+            </div>
+            <h3 class="part-title">${p.title}</h3>
+            <p class="part-meta">${p.meta}</p>
+            <div class="part-price-stack">
+              <div class="price-row">
+                <span class="price-now">${formatEur(p.price)}</span>
+                <span class="price-oem-ref" title="Okvirna cena novega OEM dela">${formatEur(p.newOemPrice)}</span>
+              </div>
+              <span class="price-ship">${p.delivery} (+${formatEur(p.shipping)})</span>
+              <button type="button" class="btn-add-part" data-add-id="${p.id}">Dodaj v košarico</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-add-id]').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.addId));
+      });
+    }
+
+    /* Cart Logic */
+    function addToCart(partId) {
+      const part = PARTS.find(x => x.id === partId);
+      if (!part) return;
+      const existing = cart.find(x => x.id === partId);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...part, qty: 1 });
+      renderCart();
+      showToast(`Dodano v košarico: ${part.title} (${part.oem})`);
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCount').textContent = String(totalQty);
+      const container = document.getElementById('cartItems');
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="font-size:14px;color:var(--ink-600);margin:0;">Košarica je prazna. Izberite originalni rabljeni del iz kataloga zgoraj.</p>';
+      } else {
+        container.innerHTML = '';
+        cart.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          row.innerHTML = `
+            <img src="${item.img}" alt="" />
+            <div>
+              <strong style="font-size:13.5px;display:block;line-height:1.25;">${item.title}</strong>
+              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-600);">${item.oem} · ${formatEur(item.price)}</span>
+              <div class="qty-bar">
+                <button type="button" class="qty-btn" data-cact="dec" data-idx="${idx}">−</button>
+                <span style="font-size:13px;font-weight:600;">${item.qty}</span>
+                <button type="button" class="qty-btn" data-cact="inc" data-idx="${idx}">+</button>
+              </div>
+            </div>
+            <button type="button" class="btn-close" data-cact="rem" data-idx="${idx}" title="Odstrani">✕</button>
+          `;
+          container.appendChild(row);
+        });
+
+        container.querySelectorAll('[data-cact]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            const act = btn.dataset.cact;
+            if (act === 'inc') cart[idx].qty += 1;
+            else if (act === 'dec') {
+              cart[idx].qty -= 1;
+              if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            } else if (act === 'rem') cart.splice(idx, 1);
+            renderCart();
+          });
+        });
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const shipping = cart.length ? Math.max(...cart.map(i => i.shipping)) : 0;
+      document.getElementById('cartSubtotal').textContent = formatEur(subtotal);
+      document.getElementById('cartShipping').textContent = formatEur(shipping);
+      document.getElementById('cartTotal').textContent = formatEur(subtotal + shipping);
+    }
+
+    function openCart() {
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+    function closeCart() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('backdrop').addEventListener('click', closeCart);
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Najprej dodajte vsaj en OEM del v košarico.');
+        return;
+      }
+      const total = document.getElementById('cartTotal').textContent;
+      cart = [];
+      renderCart();
+      closeCart();
+      showToast(`Testno naročilo (${total}) potrjeno! Sledilna koda bo poslana na e-pošto.`);
+    });
+
+    /* Accessible FAQ Accordion */
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.querySelector('.faq-icon').textContent = isOpen ? '−' : '+';
+      });
+    });
+
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
