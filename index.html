@@ -1218,6 +1218,243 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
+
+    /* =========================================================
+       10. MOBILE-FIRST UX REFINEMENTS (360px–767px PRIORITY)
+       ========================================================= */
+    .table-swipe-hint {
+      display: none;
+      font-size: 12px;
+      color: var(--ink-600);
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+    .seo-toc-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-700);
+    }
+    .seo-toc-details summary::-webkit-details-marker { display: none; }
+    .seo-toc-details[open] summary { margin-bottom: 12px; }
+    .toc-chevron { display: none; font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+
+    .mobile-dock {
+      display: none;
+    }
+
+    @media (max-width: 1023px) {
+      .toc-chevron { display: inline; }
+      .table-swipe-hint { display: block; }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        overflow-x: hidden;
+      }
+
+      /* Compact single-line mobile utility strip */
+      .utility-links { display: none; }
+      .utility-inner { min-height: 30px; padding-block: 5px; justify-content: center; }
+      .utility-trust { gap: 4px 12px; justify-content: center; font-size: 11.5px; }
+      .utility-trust span:nth-child(3) { display: none; }
+
+      /* Compact thumb-friendly sticky header */
+      .header-main { min-height: 54px; padding-block: 8px; gap: 8px; }
+      .brand-logo { font-size: 1.05rem; gap: 7px; }
+      .brand-mark { width: 28px; height: 28px; font-size: 0.88rem; }
+      .header-actions { margin-left: auto; gap: 6px; }
+      .btn-vehicle-trigger { padding: 7px 10px; font-size: 12.5px; min-height: 38px; }
+      .btn-cart { padding: 7px 10px; font-size: 12.5px; min-height: 38px; }
+      .btn-cart > span:first-child { display: none; }
+
+      /* iOS-safe 16px input to prevent zoom + 44px tap height */
+      .header-search { padding: 3px 3px 3px 14px; }
+      .header-search input { font-size: 16px; padding: 8px 6px 8px 0; }
+      .search-submit { padding: 9px 14px; font-size: 13px; min-height: 38px; }
+
+      .jump-nav-list { padding-block: 6px; gap: 4px; }
+      .jump-nav-list a { font-size: 12.5px; padding: 6px 11px; }
+
+      /* Tighter mobile section rhythm */
+      .section-pad { padding-block: 28px 34px; }
+      h1 { font-size: 1.72rem; line-height: 1.12; margin-bottom: 10px; }
+      h2 { font-size: 1.38rem; line-height: 1.18; }
+      .lead { font-size: 14.5px; margin-bottom: 16px; }
+
+      /* Mobile-first touch Vehicle Finder */
+      .vehicle-finder { padding: 14px; }
+      .finder-head { margin-bottom: 10px; padding-bottom: 10px; }
+      .finder-head strong { font-size: 13.5px; }
+      .field-select { min-height: 46px; font-size: 16px; padding: 10px 12px; }
+      .finder-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .finder-actions .btn-primary,
+      .finder-actions .btn-secondary { width: 100%; min-height: 46px; font-size: 14.5px; }
+
+      /* Single-row swipeable OEM chips */
+      .oem-quick-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .oem-quick-chips::-webkit-scrollbar { display: none; }
+      .oem-quick-chips span { white-space: nowrap; flex-shrink: 0; }
+      .oem-chip { white-space: nowrap; flex-shrink: 0; padding: 6px 11px; }
+
+      /* Compact 3-up mobile telemetry */
+      .telemetry-cell { padding: 10px 8px; text-align: center; }
+      .telemetry-val { font-size: 1.05rem; }
+      .telemetry-lbl { font-size: 11px; line-height: 1.25; }
+
+      /* 2-column compact hairline category bento so all 6 fit cleanly */
+      .category-bento { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .cat-tile { padding: 14px 12px; gap: 6px; }
+      .cat-tile h3 { font-size: 0.96rem; line-height: 1.2; }
+      .cat-count { font-size: 11px; }
+      .cat-subparts {
+        font-size: 12px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .cat-arrow { font-size: 12px; padding-top: 2px; }
+
+      /* Horizontal scroll-snap filter pills */
+      .catalog-toolbar { gap: 10px; }
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .filter-pill { white-space: nowrap; flex-shrink: 0; min-height: 38px; padding: 6px 13px; }
+      #sortPartsSelect { width: 100% !important; min-width: 0 !important; }
+
+      /* Native-app style horizontal compact product cards on phone */
+      .parts-grid { grid-template-columns: 1fr !important; gap: 12px; }
+      .part-card {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        align-items: stretch;
+      }
+      .part-media {
+        aspect-ratio: auto;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+        min-height: 100%;
+      }
+      .badge-savings { top: 6px; left: 6px; font-size: 10.5px; padding: 2px 6px; }
+      .badge-stock { display: none; }
+      .part-body { padding: 11px 12px; gap: 6px; }
+      .part-oem-box { padding: 3px 6px; font-size: 11px; }
+      .part-title { font-size: 14px; }
+      .part-meta { font-size: 12px; }
+      .price-now { font-size: 1.15rem; }
+      .btn-add-part { min-height: 42px; padding: 8px 10px; font-size: 13px; }
+
+      /* FAQ & steps touch spacing */
+      .faq-btn { padding: 14px; font-size: 14px; min-height: 50px; }
+      .faq-panel { padding: 0 14px 14px; font-size: 13.5px; }
+      .step-cell { padding: 15px; }
+
+      /* Bottom-sheet cart drawer on phone */
+      .cart-drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 86dvh;
+        border-radius: 14px 14px 0 0;
+        transform: translateY(105%);
+      }
+      .cart-drawer.open { transform: translateY(0); }
+      .qty-btn { width: 34px; height: 34px; }
+      .drawer-foot { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+      /* Raise toast above mobile dock */
+      .toast {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        width: calc(100vw - 32px);
+        max-width: 380px;
+        text-align: center;
+      }
+
+      /* Fixed Mobile Thumb-Zone Dock */
+      .mobile-dock {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 88;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border-strong);
+        padding: 4px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      .dock-btn {
+        border: 0;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 50px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-600);
+        cursor: pointer;
+        position: relative;
+        border-radius: 4px;
+      }
+      .dock-btn.active { color: var(--accent-hover); }
+      .dock-ico {
+        font-size: 16px;
+        line-height: 1;
+        font-family: var(--font-mono);
+      }
+      .dock-badge {
+        position: absolute;
+        top: 4px;
+        right: calc(50% - 22px);
+        min-width: 18px;
+        height: 18px;
+        padding-inline: 4px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 10.5px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+      }
+      .dock-car-dot {
+        display: none;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        position: absolute;
+        top: 8px;
+        right: calc(50% - 16px);
+      }
+      .dock-btn.has-car .dock-car-dot { display: block; }
+    }
   </style>
 </head>
 <body>
@@ -1487,14 +1724,19 @@
 
         <div class="seo-layout">
           <aside class="seo-toc" aria-label="Kazalo vodiča">
-            <p class="seo-toc-title">Vsebina vodiča</p>
-            <ol>
-              <li><a href="#kaj-je-oem">Kaj je OEM številka in kje jo najdete</a></li>
-              <li><a href="#kako-preveriti">4 koraki za varno preverjanje pred nakupom</a></li>
-              <li><a href="#primerjava">Primerjava: rabljen OEM vs. nov del vs. nadomestek</a></li>
-              <li><a href="#tipicni-deli">Kdaj se rabljen original najbolj splača</a></li>
-              <li><a href="#faq">Pogosta vprašanja slovenskih kupcev</a></li>
-            </ol>
+            <details class="seo-toc-details" id="seoTocDetails" open>
+              <summary>
+                <span>Vsebina vodiča (5 poglavij)</span>
+                <span class="toc-chevron">▾</span>
+              </summary>
+              <ol>
+                <li><a href="#kaj-je-oem">Kaj je OEM številka in kje jo najdete</a></li>
+                <li><a href="#kako-preveriti">4 koraki za varno preverjanje pred nakupom</a></li>
+                <li><a href="#primerjava">Primerjava: rabljen OEM vs. nov del vs. nadomestek</a></li>
+                <li><a href="#tipicni-deli">Kdaj se rabljen original najbolj splača</a></li>
+                <li><a href="#faq">Pogosta vprašanja slovenskih kupcev</a></li>
+              </ol>
+            </details>
           </aside>
 
           <article class="seo-article">
@@ -1523,6 +1765,7 @@
               <p>
                 Slovenski vozniki in serviserji se pri popravilu starejšega ali srednje starega vozila najpogosteje odločajo med tremi možnostmi. Spodnja primerjava jasno pokaže razlike v prileganju, stroških in zanesljivosti:
               </p>
+              <p class="table-swipe-hint">← Podrsajte tabelo levo / desno za celotno primerjavo →</p>
               <div class="table-wrap">
                 <table class="comp-table">
                   <thead>
@@ -1779,6 +2022,28 @@
     </div>
   </aside>
 
+  <!-- Mobile Fixed Bottom Thumb-Zone Bar (<768px) -->
+  <nav class="mobile-dock" aria-label="Mobilna navigacija">
+    <button id="mobVehicleBtn" type="button" class="dock-btn active">
+      <span class="dock-car-dot" aria-hidden="true"></span>
+      <span class="dock-ico" aria-hidden="true">⊞</span>
+      <span>Vozilo</span>
+    </button>
+    <a href="#kategorije" class="dock-btn">
+      <span class="dock-ico" aria-hidden="true">▤</span>
+      <span>Kategorije</span>
+    </a>
+    <a href="#katalog" class="dock-btn">
+      <span class="dock-ico" aria-hidden="true">⌕</span>
+      <span>OEM Deli</span>
+    </a>
+    <button id="mobCartBtn" type="button" class="dock-btn">
+      <span id="mobCartCount" class="dock-badge">0</span>
+      <span class="dock-ico" aria-hidden="true">⊠</span>
+      <span>Košarica</span>
+    </button>
+  </nav>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2011,12 +2276,14 @@
       if (!make) {
         activeVehicle = null;
         document.getElementById('vehicleTriggerBtn').classList.remove('has-car');
+        document.getElementById('mobVehicleBtn').classList.remove('has-car');
         document.getElementById('vehicleTriggerLabel').textContent = 'Izberi vozilo';
         document.getElementById('activeVehicleBanner').classList.remove('visible');
       } else {
         const label = [make, model, year, engine].filter(Boolean).join(' · ');
         activeVehicle = { make, label };
         document.getElementById('vehicleTriggerBtn').classList.add('has-car');
+        document.getElementById('mobVehicleBtn').classList.add('has-car');
         document.getElementById('vehicleTriggerLabel').textContent = model ? `${make} ${model.split(' ')[0]}` : make;
         document.getElementById('activeVehicleText').innerHTML = `<strong>Aktivno vozilo:</strong> ${label}`;
         document.getElementById('activeVehicleBanner').classList.add('visible');
@@ -2204,6 +2471,7 @@
     function renderCart() {
       const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
       document.getElementById('cartCount').textContent = String(totalQty);
+      document.getElementById('mobCartCount').textContent = String(totalQty);
       const container = document.getElementById('cartItems');
 
       if (cart.length === 0) {
@@ -2260,8 +2528,19 @@
     }
 
     document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('mobCartBtn').addEventListener('click', openCart);
+    document.getElementById('mobVehicleBtn').addEventListener('click', () => {
+      document.getElementById('iskalnik').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => selMake.focus(), 350);
+    });
     document.getElementById('closeCartBtn').addEventListener('click', closeCart);
     document.getElementById('backdrop').addEventListener('click', closeCart);
+
+    /* Auto-collapse SEO TOC on narrow mobile viewports so article leads immediately */
+    const seoTocEl = document.getElementById('seoTocDetails');
+    if (seoTocEl && window.innerWidth < 1024) {
+      seoTocEl.removeAttribute('open');
+    }
 
     document.getElementById('checkoutBtn').addEventListener('click', () => {
       if (cart.length === 0) {
